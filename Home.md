@@ -21,13 +21,13 @@ python3 setup.py install
 
 ## Funzionamento
 
-`ma-gym` è un'estenzione della libreria `gym` ([repository](https://github.com/openai/gym)) di OpenAI. Pertanto, ne eredita tutte le interfacce e meccanismo di funzionamento.
+`ma-gym` è un'estensione della libreria `gym` ([repository](https://github.com/openai/gym)) di OpenAI. Pertanto, ne eredita tutte le interfacce e meccanismo di funzionamento.
 
 L'ambiente `PongDuel-v0` si caratterizza per la presenza di due agenti che possono compiere tre azioni:
 
-- UP
-- DOWN
-- NOOP
+- `UP`
+- `DOWN`
+- `NOOP`
 
 Le osservazioni che hanno dell'ambiente sono composte da 10 valori:
 
@@ -57,7 +57,7 @@ Ho analizzato poi lo [script](https://github.com/cristian-mercadante/PongDuelSim
 Pertanto, ho dato la facoltà agli agenti di mandare la palla verso l'alto, il basso o dritto, modificando il punto di impatto.
 **Nota bene:** non è assicurato che la palla vada dritto, anche se la si colpisce al centro.
 
-Successivamente ho preso atto del fatto che gli agenti seguivano la palla compiendo movimenti non necessari. Quindi ho sviluppato una funzione che calcola il punto di arrivo della palla dopo un colpo, che sia questo diretto verso l'alto, verso il basso o dritto, tenendo conto dei possibili rimbali della palla. A seconda della posizione dell'avversiario, l'agente competitivo selezionerà il colpo che più allontana la palla dall'avversario, mentre quello collaborativo tenderà a mandare la palla verso il compagno.
+Successivamente ho preso atto del fatto che gli agenti seguivano la palla compiendo movimenti non necessari. Quindi ho sviluppato una funzione che calcola il punto di arrivo della palla dopo un colpo, che sia questo diretto verso l'alto, verso il basso o dritto, tenendo conto dei possibili rimbalzi della palla. A seconda della posizione dell'avversario, l'agente competitivo selezionerà il colpo che più allontana la palla dall'avversario, mentre quello collaborativo tenderà a mandare la palla verso il compagno.
 
 Infine, ho pensato a quali potessero essere le possibili azioni di difesa di un agente (ovvero, cosa fa l'agente quando la palla non è diretta verso di lui, quale posizione di sicurezza assumere). Le alternative sono le seguenti:
 
